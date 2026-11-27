@@ -5,5 +5,9 @@ from .audit import Audit
 from .dataset import Dataset
 from .review import Review
 from .run import Run
+from .workstation import WorkstationPackage, WorkstationRuleVersion
 
-__all__ = ['Account', 'Audit', 'Dataset', 'Review', 'Run']
+__all__ = [
+    'Account', 'Audit', 'Dataset', 'Review', 'Run',
+    'WorkstationPackage', 'WorkstationRuleVersion',
+]

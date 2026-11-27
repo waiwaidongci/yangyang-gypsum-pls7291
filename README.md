@@ -47,4 +47,12 @@ docker compose exec -T backend python -c 'from src.domain.project import SPEC, d
 
 使用 Python 3.11，在 `backend` 安装 `requirements.txt`。可用 `DATABASE_URL` 和 `REDIS_URL` 指向已有 PostgreSQL、Redis，分别启动 `uvicorn src.main:app --port 19432` 和 `python -m src.worker`。`backend/src/domain` 按录入校验、模拟台账、PLS 路径、分量选型、独立回测和交接导出分工。`backend/src/{routes,services,models}` 提供 API、业务状态与持久化，`backend/{scripts,migrations}` 提供种子数据和数据库启动初始化。
 
+## 断网整数工位
+
+`backend/src/domain/workstation.py` 与 `workstation_rules.py` 把已批准的冻结 PLS 模型压成定长整数系数包，供只做整数运算的离线工位复刻筛查判定。系数包按规则版本冻结，量程规则更新后旧包失效，须重新核验才能下载。核验口径与接口见 [BUSINESS.md](BUSINESS.md) 的「断网整数工位系数包」。回归测试：
+
+```sh
+cd backend && python -m tests.test_workstation
+```
+
 `backend/src/constants/workflow.py` 定义角色、运行状态和复核决定，分别用于路由授权、运行队列持久化和导出门槛。`train`、`holdout`、`pending` 由 `backend/src/domain/records.py` 校验，并用于 `project.py` 的分区编排。PLS1 生产计算使用 NumPy，随批次提供的 `test-artifacts/yangyang-gypsum-pls/tests/oracle.py` 使用 Krylov 子空间最小二乘独立核对。第三方依赖遵循各自许可证。
